@@ -13,7 +13,7 @@ return {
 			},
 			config = function()
 				require("mason-lspconfig").setup({
-					ensure_installed = { "lua_ls", "gopls" },
+					ensure_installed = { "lua_ls", "gopls", "pyright", "kotlin_language_server", "jdtls" },
 					automatic_enable = false,
 				})
 			end,
@@ -42,13 +42,40 @@ return {
  						},
  					},
  				}
- 				vim.lsp.config.gopls = {
- 					cmd = { 'gopls' },
- 					filetypes = { 'go', 'gomod', 'gowork', 'gotmpl' },
- 					capabilities = capabilities,
- 					root_markers = { 'go.mod', '.git' },
- 				}
- 				vim.lsp.enable({ 'lua_ls', 'gopls' })
+  				vim.lsp.config.gopls = {
+  					cmd = { 'gopls' },
+  					filetypes = { 'go', 'gomod', 'gowork', 'gotmpl' },
+  					capabilities = capabilities,
+  					root_markers = { 'go.mod', '.git' },
+  				}
+   				vim.lsp.config.pyright = {
+   					cmd = { 'pyright-langserver', '--stdio' },
+   					filetypes = { 'python' },
+   					capabilities = capabilities,
+   					root_markers = { 'pyproject.toml', 'setup.py', 'setup.cfg', '.git' },
+   					settings = {
+   						python = {
+   							analysis = {
+   								autoSearchPaths = true,
+   								diagnosticMode = 'workspace',
+   								useLibraryCodeForTypes = true,
+   							},
+   						},
+   					},
+   				}
+    				vim.lsp.config.kotlin_language_server = {
+    					cmd = { 'kotlin-language-server' },
+    					filetypes = { 'kotlin' },
+    					capabilities = capabilities,
+    					root_markers = { 'build.gradle', 'build.gradle.kts', '.git' },
+    				}
+    				vim.lsp.config.jdtls = {
+    					cmd = { 'jdtls' },
+    					filetypes = { 'java' },
+    					capabilities = capabilities,
+    					root_markers = { 'build.gradle', 'pom.xml', '.git' },
+    				}
+    				vim.lsp.enable({ 'lua_ls', 'gopls', 'pyright', 'kotlin_language_server', 'jdtls' })
 				vim.diagnostic.config({
 					virtual_text = {
 						prefix = '■', -- Box-like prefix for inline diagnostics

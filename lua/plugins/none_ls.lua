@@ -9,6 +9,9 @@ return {
         nls.builtins.formatting.goimports,
 
         nls.builtins.formatting.stylua,
+
+        nls.builtins.formatting.black,
+        nls.builtins.diagnostics.flake8,
       })
       return opts
     end,

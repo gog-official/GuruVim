@@ -14,7 +14,7 @@ return {
       end
 
       ts.setup({
-        ensure_installed = { "c", "cpp", "go", "lua", "python", "javascript", "typescript", "rust" }, -- languages
+        ensure_installed = { "c", "cpp", "go", "lua", "python", "javascript", "typescript", "rust", "java" }, -- languages
         sync_install = false,
         auto_install = true,
         highlight = {

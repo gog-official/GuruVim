@@ -28,7 +28,7 @@ vim.keymap.set("n", "<leader>td", function()
     print("Diagnostics disabled")
   end
 end, { desc = "Toggle diagnostics" })
-
+-- The setup config table shows all available config options with their default values:
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
@@ -52,4 +52,6 @@ require("lazy").setup({
   },
 })
 require("oil").setup()
+require("gurulsp_test")
+vim.lsp.set_log_level("debug")
 -- vim.cmd[[colorscheme tokyonight-night]]
