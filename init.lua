@@ -52,6 +52,5 @@ require("lazy").setup({
   },
 })
 require("oil").setup()
-require("gurulsp_test")
-vim.lsp.set_log_level("debug")
+vim.lsp.log.set_level(vim.lsp.log_levels.DEBUG)
 -- vim.cmd[[colorscheme tokyonight-night]]

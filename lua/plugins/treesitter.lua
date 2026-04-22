@@ -9,8 +9,12 @@ return {
     config = function()
       local status_ok, ts = pcall(require, "nvim-treesitter.configs")
       if not status_ok then
-        vim.notify("Treesitter not found!", vim.log.levels.ERROR)
-        return
+        -- Try alternative module name
+        status_ok, ts = pcall(require, "nvim-treesitter.config")
+        if not status_ok then
+          vim.notify("Treesitter not found! Error: " .. tostring(ts), vim.log.levels.ERROR)
+          return
+        end
       end
 
       ts.setup({
