@@ -35,4 +35,4 @@ Launch Neovim, and lazy.nvim will automatically install all plugins.
 
 ## Keybindings
 
-See [keybinds.md](keybinds.md) for a comprehensive list of keybindings.
+See [keybinds.md](keybinds.md) for a comprehensive list of keybindings.# GuruVim
